@@ -10,6 +10,25 @@
   var NARROW = 860; // the design's own breakpoint — see site.css header
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* The few strings this file writes into the page. Everything else is in the
+     markup; these are not, so they follow <html lang> — "uk" for /, "en" for
+     /en/ — and an unknown value falls back to Ukrainian. */
+  var STRINGS = {
+    uk: {
+      menuOpen: 'Відкрити меню',
+      menuClose: 'Закрити меню',
+      close: 'Закрити',
+      sent: 'Дякуємо. Поки що надішліть лист на contact@nextukraine.org — форма запрацює найближчим часом.'
+    },
+    en: {
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+      close: 'Close',
+      sent: 'Thank you. For now, please write to contact@nextukraine.org — the form itself goes live shortly.'
+    }
+  };
+  var t = STRINGS[document.documentElement.lang] || STRINGS.uk;
+
   var isNarrow = function () { return window.innerWidth < NARROW; };
 
   /* ---------------------------------------------------------------- nav -- */
@@ -19,7 +38,7 @@
   if (toggle && mobileNav) {
     var setMenu = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Закрити меню' : 'Відкрити меню');
+      toggle.setAttribute('aria-label', open ? t.menuClose : t.menuOpen);
       mobileNav.classList.toggle('is-open', open);
     };
 
@@ -124,7 +143,7 @@
       var close = document.createElement('button');
       close.className = 'toast__close';
       close.type = 'button';
-      close.setAttribute('aria-label', 'Закрити');
+      close.setAttribute('aria-label', t.close);
       close.textContent = '×';
       close.addEventListener('click', dismiss);
 
@@ -142,7 +161,7 @@
       /* The form has no backend yet — see the TODO block in index.html. It
          confirms receipt visually, exactly as the design does, and the live
          email link beside the button is the route that actually reaches us. */
-      toast('Дякуємо. Поки що надішліть лист на contact@nextukraine.org — форма запрацює найближчим часом.');
+      toast(t.sent);
     });
   }
 }());

@@ -46,8 +46,12 @@
   <p class="error-page__code">404</p>
   <h1 class="h-section">Такої сторінки немає.</h1>
   <p class="error-page__text">Можливо, адресу введено з помилкою — або сторінку ще не опубліковано.</p>
+  <!-- GitHub Pages serves this one file for every missing path, /en/ included,
+       so it carries the English line and a way back to the English page. -->
+  <p class="error-page__text" lang="en">This page does not exist. The address may be mistyped, or the page is not published yet.</p>
   <div class="error-page__actions">
     <a class="btn btn--primary btn--lg" href="/">На головну</a>
+    <a class="tlink" href="/en/" hreflang="en" lang="en">English version<span aria-hidden="true">↗</span></a>
     <a class="tlink" href="mailto:contact@nextukraine.org">Написати нам<span aria-hidden="true">↗</span></a>
   </div>
 </main>

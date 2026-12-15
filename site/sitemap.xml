@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Two pages, one piece of content. Each <url> declares both language
+     variants plus x-default, so a crawler pairs them instead of treating the
+     English mirror as a duplicate. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nextukraine.org/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nextukraine.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextukraine.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextukraine.org/"/>
+    <lastmod>2026-12-15</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://nextukraine.org/en/</loc>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://nextukraine.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nextukraine.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nextukraine.org/"/>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
   </url>
 </urlset>

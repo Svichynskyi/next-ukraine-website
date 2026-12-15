@@ -11,6 +11,10 @@
 
 <link rel="canonical" href="https://nextukraine.org/">
 
+<link rel="alternate" hreflang="uk" href="https://nextukraine.org/">
+<link rel="alternate" hreflang="en" href="https://nextukraine.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://nextukraine.org/">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Next Ukraine Foundation">
 <meta property="og:title" content="Тут починається brain circulation">
@@ -18,6 +22,7 @@
 <meta property="og:url" content="https://nextukraine.org/">
 <meta property="og:image" content="https://nextukraine.org/assets/img/og-cover.jpg">
 <meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -53,8 +58,11 @@
 
 <!--
   ==========================================================================
+  Англомовне дзеркало цієї сторінки — /en/index.html. Та сама розмітка, ті
+  самі id секцій і якорі, інший лише текст: перемикач мови переводить між
+  двома сторінками, не збиваючи відвідувача з місця.
+
   TODO перед публічним анонсом:
-    · EN-версія — перемикач мови зараз неактивний (див. .lang__opt[disabled])
     · Футер, «Документи» — немає цільової сторінки
     · Форма не надсилає: кнопка показує тост, поруч живий email
   ==========================================================================
@@ -77,7 +85,7 @@
         <span class="lang">
           <button class="lang__opt" type="button" aria-current="true">UA</button>
           <span class="lang__sep" aria-hidden="true">/</span>
-          <button class="lang__opt" type="button" disabled title="Англійська версія в підготовці">EN</button>
+          <a class="lang__opt" href="/en/" hreflang="en" lang="en">EN</a>
         </span>
       </nav>
 
@@ -101,7 +109,7 @@
         <span class="lang">
           <button class="lang__opt" type="button" aria-current="true">UA</button>
           <span class="lang__sep" aria-hidden="true">/</span>
-          <button class="lang__opt" type="button" disabled title="Англійська версія в підготовці">EN</button>
+          <a class="lang__opt" href="/en/" hreflang="en" lang="en">EN</a>
         </span>
         <a class="btn btn--primary" href="#contact">Долучитися</a>
       </div>
