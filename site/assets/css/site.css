@@ -1209,6 +1209,24 @@ html:not(.js) .r3-panel__art { transform: scale(1); }
 .site-footer__links a:hover { color: var(--accent); }
 .site-footer__domain { margin-left: auto; color: var(--fg-inverse-2); }
 
+/* Registry details: the legal entity behind the brand. Quieter than the row
+   above it — this is the line a verifier reads, not a visitor. <address> is
+   italic by default, which legalese does not want. */
+.site-footer__legal {
+  display: grid;
+  gap: 3px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-inverse);
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--fg-inverse-2);
+  text-wrap: pretty;
+}
+
+.site-footer__entity { color: var(--fg-inverse); }
+
 /* --------------------------------------------------------------------------
    13. Toast
    -------------------------------------------------------------------------- */
@@ -1395,7 +1413,9 @@ html:not(.js) .r3-panel__art { transform: scale(1); }
   .about__text,
   .why__title,
   .why-card__figure,
-  .why-card__note { color: var(--fg-1); }
+  .why-card__note,
+  .site-footer__legal,
+  .site-footer__entity { color: var(--fg-1); }
 
   .about__wave { display: none; }
 
